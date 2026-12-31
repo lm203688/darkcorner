@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Compile Errors: Dark Corner - a calm light-up logic puzzle for iPhone and iPad. Set lamps on a night floor so every wall gets its exact count, lamps never touch and every open square is lit. 90 floors in six chapters plus a fresh daily floor. Offline, premium, no ads, no in-app purchases.">
+<title>Dark Corner - A Light-Up Logic Puzzle</title>
+<style>
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Semibold.ttf") format("truetype"); font-weight:600; font-display:swap; }
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700; font-display:swap; }
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Black.ttf") format("truetype"); font-weight:900; font-display:swap; }
+  @font-face { font-family:"Floor Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0b1322; --bg2:#101d31; --panel:rgba(22,38,60,.94); --panel2:rgba(30,52,80,.88); --line:#365a7c;
+    --gold:#ffb85c; --gold-hi:#ffe0a3; --brass:#b9864f; --paper:#f2e7cf; --paper-hi:#fbf3df; --ink:#172235; --red:#9c2f3d; --red-hi:#ffb0a1; --teal:#7fd6c2; --text:#f5efe2; --muted:#cdd6e3; --dim:#a9b8ca; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Floor Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .bg-wrap { position:fixed; inset:0; z-index:-2; pointer-events:none; background:
+    radial-gradient(740px 520px at 82% 0%, rgba(255,184,92,.16), transparent 64%),
+    radial-gradient(620px 500px at 4% 24%, rgba(28,101,128,.18), transparent 66%),
+    radial-gradient(900px 620px at 50% 98%, rgba(20,44,74,.6), transparent 68%),
+    linear-gradient(180deg, #070d1a 0%, #101d31 54%, #060c18 100%); }
+  .rules { position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.5; background-image:
+    repeating-linear-gradient(180deg, rgba(255,184,92,.05) 0 1px, transparent 1px 62px),
+    repeating-linear-gradient(90deg, rgba(255,224,163,.032) 0 1px, transparent 1px 62px); }
+  .wrap { max-width:1140px; margin:0 auto; padding:0 22px; }
+  header.site { position:sticky; top:0; z-index:20; background:rgba(11,19,34,.92); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+  header.site .wrap { display:flex; align-items:center; gap:18px; min-height:64px; }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:900; letter-spacing:.06em; color:var(--text); font-family:"Floor Mono",monospace; }
+  .brand img { width:38px; height:38px; border-radius:10px; border:1px solid var(--line); box-shadow:0 0 18px rgba(255,184,92,.2); }
+  .brand span small { display:block; font-size:9px; letter-spacing:.22em; color:var(--gold-hi); font-weight:400; font-family:"Floor Mono",monospace; }
+  nav.top { margin-left:auto; display:flex; flex-wrap:wrap; gap:6px 20px; font-size:12px; letter-spacing:.08em; font-family:"Floor Mono",monospace; }
+  nav.top a { color:var(--muted); text-transform:uppercase; } nav.top a:hover { color:var(--gold); text-decoration:none; }
+  .hero { display:grid; grid-template-columns:1.04fr .96fr; gap:44px; align-items:center; padding:68px 22px 50px; }
+  .kicker { display:inline-flex; align-items:center; gap:10px; font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .kicker::before { content:""; width:28px; height:3px; background:var(--gold); }
+  h1.title { margin:16px 0 4px; font-size:clamp(58px,8.4vw,104px); line-height:.86; letter-spacing:.005em; font-weight:900; color:#fff8ec; text-shadow:0 0 36px rgba(255,184,92,.22); }
+  h1.title span { display:block; color:var(--gold); }
+  .alert-line { display:flex; align-items:center; gap:9px; margin:18px 0 10px; font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.06em; color:#ffe6bd; }
+  .alert-line i { width:9px; height:9px; border-radius:50%; background:var(--gold); box-shadow:0 0 14px var(--gold); display:inline-block; }
+  .lede { margin:0 0 22px; max-width:610px; color:#f5e9d4; font-size:17px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px; padding:0; list-style:none; }
+  .chips li { border:1px solid var(--line); background:rgba(22,38,60,.84); padding:5px 12px; font-family:"Floor Mono",monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#f5efe2; }
+  .chips li.c { border-color:rgba(255,184,92,.68); color:var(--gold-hi); } .chips li.r { border-color:rgba(255,176,161,.55); color:var(--red-hi); } .chips li.a { border-color:rgba(127,214,194,.62); color:var(--teal); }
+  .actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .btn { display:inline-block; padding:12px 22px; font-family:"Floor Mono",monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase; font-size:13px; border:1px solid var(--gold); }
+  .btn.primary { background:var(--gold); color:#1a1206; border-color:var(--gold); box-shadow:0 0 26px rgba(255,184,92,.2); }
+  .btn.ghost { color:var(--gold-hi); background:rgba(255,184,92,.07); }
+  .btn:hover { text-decoration:none; transform:translateY(-1px); }
+  .soon { font-family:"Floor Mono",monospace; font-size:11px; color:var(--muted); letter-spacing:.04em; margin-top:16px; }
+  .hero-art { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:end; }
+  .hero-art::before { content:""; position:absolute; inset:6% -7%; background:radial-gradient(circle, rgba(255,184,92,.22), rgba(28,101,128,.16) 55%, transparent 73%); filter:blur(24px); }
+  .hero-art img { position:relative; width:100%; height:auto; display:block; border-radius:14px; border:1px solid rgba(255,184,92,.62); box-shadow:0 0 0 1px rgba(255,224,163,.16), 0 22px 54px rgba(0,0,0,.7); }
+  .hero-art img.shift { margin-bottom:32px; border-color:rgba(255,224,163,.5); }
+  .lamp-ribbon { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); z-index:2; width:78px; height:78px; border-radius:50%; display:grid; place-items:center; background:#6f4d2f; color:#ffe9c4; border:3px solid var(--gold); box-shadow:0 0 34px rgba(255,184,92,.55), 0 12px 34px rgba(0,0,0,.55); }
+  .lamp-ribbon b { width:34px; height:34px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 7px rgba(255,224,163,.22), 0 0 22px var(--gold); }
+  section { padding:54px 22px; }
+  .section-head { margin-bottom:24px; }
+  .section-head .eyebrow { font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h2 { margin:8px 0 8px; font-size:clamp(30px,4.3vw,48px); line-height:1.04; letter-spacing:.01em; font-weight:900; color:#fff8ec; }
+  .section-head p { margin:0; color:var(--muted); max-width:860px; font-size:16px; }
+  .panel { border:1px solid var(--line); background:var(--panel); border-radius:4px; padding:22px; box-shadow:0 18px 50px rgba(0,0,0,.3); position:relative; }
+  .panel::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--gold); opacity:.85; }
+  .loop { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .loop .panel h3 { margin:0 0 6px; font-size:19px; color:var(--gold-hi); } .loop .panel p { margin:0; color:#f5e9d4; font-size:15px; }
+  .loop .num { font-family:"Floor Mono",monospace; display:inline-block; padding:2px 7px; color:#1a1206; background:var(--gold); font-size:13px; margin-bottom:10px; }
+  .proof-strip { margin-top:20px; border:1px solid var(--line); background:linear-gradient(90deg, rgba(242,231,207,.97), rgba(242,231,207,.9)); color:var(--ink); padding:20px 24px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; position:relative; overflow:hidden; }
+  .proof-strip::before { content:""; position:absolute; left:34px; top:0; bottom:0; width:2px; background:rgba(156,47,61,.45); }
+  .proof-strip .eq { font-family:"Floor Mono",monospace; font-size:clamp(20px,3vw,30px); letter-spacing:.03em; padding-left:24px; }
+  .proof-strip .eq b { color:var(--red); }
+  .proof-strip small { font-family:"Floor Mono",monospace; font-size:11px; letter-spacing:.08em; color:#4b5668; text-transform:uppercase; }
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:38px; align-items:center; }
+  .copy h3 { margin:0 0 10px; font-size:clamp(24px,3vw,34px); line-height:1.1; color:#fff8ec; }
+  .copy p { color:#f5e9d4; margin:0 0 14px; } .copy ul { margin:0 0 18px; padding-left:20px; color:#f5e9d4; } .copy li { margin-bottom:8px; } .copy li b { color:var(--gold-hi); }
+  .copy .eyebrow { font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  .phone { width:min(320px,72vw); margin:0 auto; border-radius:26px; padding:9px; border:1px solid rgba(255,184,92,.58); background:linear-gradient(180deg, rgba(30,52,80,.96), rgba(11,19,34,.98)); box-shadow:0 26px 64px rgba(0,0,0,.62), 0 0 46px rgba(255,184,92,.1); }
+  .phone img { display:block; width:100%; height:auto; border-radius:18px; border:1px solid rgba(11,19,34,.9); }
+  .chapter-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:20px; }
+  .chapter { border:1px solid var(--line); background:var(--panel2); padding:16px 16px 14px; position:relative; }
+  .chapter span { font-family:"Floor Mono",monospace; display:block; color:var(--dim); font-size:11px; letter-spacing:.1em; }
+  .chapter b { display:block; color:#fff8ec; font-size:17px; margin:3px 0 5px; }
+  .chapter small { color:var(--muted); font-size:13px; }
+  .chapter.c1 { border-top:2px solid var(--gold); } .chapter.c2 { border-top:2px solid #ffe0a3; } .chapter.c3 { border-top:2px solid #b9864f; }
+  .chapter.c4 { border-top:2px solid #e07a5f; } .chapter.c5 { border-top:2px solid #7fd6c2; } .chapter.c6 { border-top:2px solid #fff0c8; }
+  .stat-row { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+  .stat { text-align:center; padding:16px 10px; border:1px solid var(--line); background:rgba(22,38,60,.8); }
+  .stat b { display:block; font-family:"Floor Mono",monospace; font-size:32px; color:var(--gold-hi); line-height:1; font-weight:400; } .stat span { font-family:"Floor Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .gallery figure { margin:0; border:1px solid var(--line); background:rgba(22,38,60,.84); padding:9px; }
+  .gallery img { width:100%; height:auto; display:block; border:1px solid rgba(255,184,92,.24); } .gallery figcaption { padding:8px 4px 3px; font-family:"Floor Mono",monospace; font-size:11px; color:var(--muted); text-align:center; }
+  .modes { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .modes .panel h3 { margin:0 0 6px; color:var(--gold-hi); font-size:18px; } .modes .panel p { margin:0 0 8px; color:#f5e9d4; font-size:15px; } .modes .panel small { color:var(--muted); font-size:13px; }
+  .modes .panel:nth-child(2)::before { background:var(--teal); } .modes .panel:nth-child(3)::before { background:#b9864f; }
+  .closing { text-align:center; padding:64px 22px 76px; } .closing h2 { margin-bottom:10px; } .closing p { color:var(--muted); max-width:700px; margin:0 auto 22px; }
+  footer { border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:12px 22px; justify-content:space-between; align-items:center; } footer a { color:#f5efe2; font-weight:600; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:44px; } .hero-art { max-width:460px; margin:0 auto; } .loop, .modes, .chapter-grid { grid-template-columns:1fr; } .split { grid-template-columns:1fr; gap:24px; } .gallery { grid-template-columns:repeat(2,1fr); } .stat-row { grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px) { header.site .wrap { flex-wrap:wrap; padding-top:8px; padding-bottom:8px; } nav.top { margin-left:0; gap:10px 14px; font-size:11px; } .gallery { grid-template-columns:1fr 1fr; gap:10px; } }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div><div class="rules"></div>
+
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="Dark Corner icon"><span>DARK CORNER<small>COMPILE ERRORS / VOLUME II / BOOK 14</small></span></a>
+  <nav class="top"><a href="#how">How it plays</a><a href="#chapters">Six chapters</a><a href="#gallery">Screens</a><a href="#daily">Daily floor</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <div class="kicker">Compile Errors / Volume II / Book 14</div>
+    <h1 class="title">DARK<span>CORNER</span></h1>
+    <div class="alert-line"><i></i>SET A LAMP. LIGHT THE FLOOR. - SIX CHAPTERS, 90 FLOORS</div>
+    <p class="lede">A night floor after hours, and warm amber lamps against deep navy. Each wall number states exactly how many lamps touch it. Lamps never share an edge. A lamp lights its own square and every open square along its row and column until a wall stops the ray. Set lamps so every wall has its exact count and no square stays dark. No guessing, no timer, one answer per floor.</p>
+    <ul class="chips"><li class="c">90 floors</li><li class="r">6 chapters</li><li class="a">8 Press Notes</li><li>366 daily floors</li><li>Offline</li></ul>
+    <div class="actions"><a class="btn primary" href="#gallery">See the floors</a><a class="btn ghost" href="#how">How it plays</a></div>
+    <p class="soon">Coming soon to the App Store / premium / no ads / no in-app purchases</p>
+  </div>
+  <div class="hero-art">
+    <img src="web/shots/shot-02.jpg" alt="Floor one fresh: a five-by-five night floor with numbered brass walls and dark open squares">
+    <img class="shift" src="web/shots/shot-03.jpg" alt="Floor eight midway: amber lamps lighting open rows and columns with live tap count">
+    <div class="lamp-ribbon" aria-hidden="true"><b></b></div>
+  </div>
+</div>
+
+<section id="how"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">How it plays</div><h2>Set a lamp. Read the walls. Light the floor.</h2><p>Each floor is a grid of five, six or seven rows and columns. Some cells are cut walls carrying a number from zero to four; every other cell is open floor. Tapping an open square toggles one lamp on or off. A numbered wall needs exactly that many lamps in the open squares touching it. A blank wall needs zero. Two lamps may never share an edge, though diagonal neighbours are allowed. Every open square must be lit. Every campaign floor and every daily floor was generated with one answer and re-checked by an independent solver that confirms that answer is unique.</p></div>
+  <div class="loop">
+    <div class="panel"><div class="num">01</div><h3>Read the walls and the rays</h3><p>Each cut wall carries a count from zero to four. It counts only lamps in the open squares that share an edge with the wall. A zero is just as useful as a high number: no neighbour of that wall may hold a lamp. A lamp throws light along its row and column until the next wall, and lights its own square as well.</p></div>
+    <div class="panel"><div class="num">02</div><h3>Tap an open square to set a lamp</h3><p>Tap any open square once to set a lamp and again to lift it. Each tap counts on the floor, shown at the top of the card as TAPS used out of the budget. UNDO lifts the last tap and refunds one tap without losing the floor. RESTART returns the opening floor. A tap on a wall is refused, costs no tap and replies WALLS ARE FIXED. READ THE COUNT.</p></div>
+    <div class="panel"><div class="num">03</div><h3>Light the floor</h3><p>When every wall has its exact count, no two lamps touch and every open square is lit, the floor passes. Reach it at par for CLEAN LIGHT, within four extra taps for WORKING LIGHT, or anywhere inside the budget for HEAVY LIGHT. The budget is par plus eight. If the taps run out first, the card reads TAPS SPENT; UNDO or RESTART is always available.</p></div>
+  </div>
+  <div class="proof-strip">
+    <div class="eq">0 0 0 0 0 <b>&nbsp; -&gt; &nbsp;</b> 1 0 0 0 0</div>
+    <small>Floor 1 / The Margin Lamp / par 6 / HINT: ROW 1 COL 1: ADD A LAMP. Opening reads WALL ROW 2 COL 2: 0 LAMPS, NEEDS 2.</small>
+  </div>
+  <div class="stat-row"><div class="stat"><b>90</b><span>Campaign floors</span></div><div class="stat"><b>6</b><span>Chapters</span></div><div class="stat"><b>8</b><span>Press Notes</span></div><div class="stat"><b>366</b><span>Daily floors</span></div></div>
+</div></section>
+
+<section id="chapters"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">The six chapters</div><h2>From a five-by-five margin to a seven-by-seven last circuit.</h2><p>Each chapter holds fifteen floors. The opening chapter starts on five-by-five floors with five to seven lamps and many numbered walls. Later chapters grow to six-by-six and then seven-by-seven, thin the wall numbers, and ask for longer rays and more lamps. Every floor was generated from a valid covering lamp plan and accepted only when a solver pointed to exactly one answer; the independent verifier then re-checked all 90 campaign floors and all 366 daily floors.</p></div>
+  <div class="chapter-grid">
+    <div class="chapter c1"><span>CHAPTER I / 15 FLOORS / 5 x 5</span><b>The Margin Lamp</b><small>First light. Five to seven lamps with plenty of numbered walls.</small></div>
+    <div class="chapter c2"><span>CHAPTER II / 15 FLOORS / 5 x 5</span><b>The Reading Dark</b><small>Five by five again, with fewer wall numbers carrying the floor.</small></div>
+    <div class="chapter c3"><span>CHAPTER III / 15 FLOORS / 6 x 6</span><b>The Fuse Table</b><small>Six by six, six to nine lamps and dense numbered cuts.</small></div>
+    <div class="chapter c4"><span>CHAPTER IV / 15 FLOORS / 6 x 6</span><b>The Switchyard</b><small>Open rooms and longer rays; seven to nine lamps.</small></div>
+    <div class="chapter c5"><span>CHAPTER V / 15 FLOORS / 7 x 7</span><b>The Night Gallery</b><small>Seven by seven, eight to twelve lamps across a wide floor.</small></div>
+    <div class="chapter c6"><span>CHAPTER VI / 15 FLOORS / 7 x 7</span><b>The Last Circuit</b><small>Thinner clues, nine to thirteen lamps and the longest rays.</small></div>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Screens</div><h2>A deep navy floor that fits in one hand.</h2><p>Brass cut walls carry an amber count; blank walls carry a subtle diagonal cut mark. Open squares are navy until lit, then turn warm brown under an amber lamp. Lamps throw visible glow into every square they light. The message line below the board names the first fault in words as well as colour.</p></div>
+  <div class="gallery">
+    <figure><img src="web/shots/shot-01.jpg" alt="Dark Corner title screen with a lamp emblem on a three-by-three night floor"><figcaption>Dark Corner / title</figcaption></figure>
+    <figure><img src="web/shots/shot-02.jpg" alt="Floor one fresh: a five-by-five grid with numbered brass walls and dark open squares"><figcaption>Floor 1 / The Margin Lamp</figcaption></figure>
+    <figure><img src="web/shots/shot-03.jpg" alt="Floor eight midway: two taps spent with amber lamps lighting rows and columns"><figcaption>Floor 8 / midway</figcaption></figure>
+    <figure><img src="web/shots/shot-04.jpg" alt="Floor eight passed overlay showing FLOOR LIT and CLEAN LIGHT"><figcaption>Floor lit / clean light</figcaption></figure>
+    <figure><img src="web/shots/shot-05.jpg" alt="Chapter two floor sixteen on a five-by-five grid with numbered walls"><figcaption>Chapter II / The Reading Dark</figcaption></figure>
+    <figure><img src="web/shots/shot-06.jpg" alt="Chapter five floor sixty-one on a seven-by-seven grid with a numbered wall"><figcaption>Chapter V / The Night Gallery</figcaption></figure>
+    <figure><img src="web/shots/shot-07.jpg" alt="Final floor ninety on a seven-by-seven floor midway through the solve"><figcaption>Floor 90 / The Last Circuit</figcaption></figure>
+    <figure><img src="web/shots/shot-08.jpg" alt="Floor Index with six chapter tabs and fifteen floor tiles carrying rating badges"><figcaption>Floor Index / six chapters</figcaption></figure>
+    <figure><img src="web/shots/shot-09.jpg" alt="Press Notes screen with four open note cards"><figcaption>Press Notes / eight notes</figcaption></figure>
+    <figure><img src="web/shots/shot-10.jpg" alt="Press Note detail on cream paper reading Settled, Not Guessed"><figcaption>Press Note / Settled, Not Guessed</figcaption></figure>
+    <figure><img src="web/shots/shot-11.jpg" alt="How to Light a Floor manual with five rules on a cream paper card"><figcaption>How to Play / five rules</figcaption></figure>
+    <figure><img src="web/shots/shot-12.jpg" alt="Daily floor for 31 December on a seven-by-seven grid"><figcaption>Daily floor / one each day</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="daily"><div class="wrap split">
+  <div class="copy">
+    <div class="eyebrow">Daily floor</div>
+    <h3>One fresh floor every day.</h3>
+    <p>Each calendar date picks its own grid, walls and unique answer from a fixed seed, so every player receives the same floor on the same day. All 366 dates of the leap-year cycle are covered, including 29 February, alternating between six-by-six on odd dates and seven-by-seven on even dates. There is no streak to lose and no timer to beat. For 31 December the daily floor is seven by seven with par 11 and budget 19; HINT at the opening reads ROW 1 COL 1: ADD A LAMP.</p>
+    <ul><li><b>Press Notes:</b> eight original notes from the night floor, each with a title and a short essay. Lighting the first floor of each chapter files six notes: The Lamp on the Margin, Numbers on the Cut Wall, Two Lamps Never Touch, The Long Ray, What a Zero Tells You and Settled, Not Guessed. Floor 79 files The Switchyard at Three and floor 90 files Closing the Dark Corner.</li><li><b>CLEAN LIGHT, WORKING LIGHT or HEAVY LIGHT:</b> pass at par for the clean mark, within four extra taps for working, or anywhere inside the budget for heavy. Every floor can be replayed to improve its mark.</li><li><b>Quiet by design:</b> one local save file, no account, no analytics, no network. Square taps, lamp turns and warning tones are synthesized at runtime.</li></ul>
+  </div>
+  <div class="phone"><img src="web/shots/shot-12.jpg" alt="Daily floor screen for 31 December on a seven-by-seven grid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Built for careful reading</div><h2>Small enough for a coffee break. Deep enough for a long evening.</h2></div>
+  <div class="modes">
+    <div class="panel"><h3>One answer per floor</h3><p>Every campaign floor was grown from a valid covering lamp plan, pruned so no lamp was redundant, and accepted only when the generator solver proved exactly one placement. That solver branches over every remaining unknown square, so an extra non-touching lamp counts as a second answer and is rejected. A completely independent solver then re-checked all 90 campaign floors and all 366 daily floors with a different algorithm, and every one had exactly one answer.</p><small>All 90 campaign floors and 366 daily floors are verified unique by an independent solver.</small></div>
+    <div class="panel"><h3>No dead ends</h3><p>Every floor gives eight spare taps beyond par, so the budget is par plus eight. If the limit is reached, UNDO lifts the last tap and refunds it, while RESTART returns the opening floor. HINT names the first square whose lamp state differs from the answer and whether to add or remove that lamp, without moving the floor.</p><small>Unlimited undo, restart and hints. No floor is ever locked out.</small></div>
+    <div class="panel"><h3>Play offline, forever</h3><p>No ads, no in-app purchases, no subscriptions and no account. All 90 floors, 366 daily floors and eight Press Notes live on the device. Sound can be switched off in SETTINGS, and progress can be erased with a second confirming tap.</p><small>All chapters, floors, walls, notes and rules are original puzzle fiction.</small></div>
+  </div>
+</div></section>
+
+<div class="closing"><h2>The corridor is dark. Set the first lamp.</h2><p>No real building, utility, archive or historical floor plan appears in Dark Corner. Just ninety fictional night floors, five short rules and eight notes waiting for a careful hand.</p><a class="btn ghost" href="privacy.html">Read the privacy note</a></div>
+</main>
+
+<footer><div class="wrap"><span>&copy; 2026 Dark Corner / Compile Errors: Volume II</span><span><a href="privacy.html">Privacy</a> / <a href="support.html">Support</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>

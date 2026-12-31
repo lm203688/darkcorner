@@ -1,0 +1,197 @@
+{
+  "book": 14,
+  "campaign_count": 90,
+  "chapter_count": 6,
+  "chapters": [
+    {
+      "name": "The Margin Lamp",
+      "roman": "I",
+      "tag": "5 x 5 / FIRST LIGHT"
+    },
+    {
+      "name": "The Reading Dark",
+      "roman": "II",
+      "tag": "5 x 5 / THINNER CLUES"
+    },
+    {
+      "name": "The Fuse Table",
+      "roman": "III",
+      "tag": "6 x 6 / WARM GRID"
+    },
+    {
+      "name": "The Switchyard",
+      "roman": "IV",
+      "tag": "6 x 6 / OPEN ROOMS"
+    },
+    {
+      "name": "The Night Gallery",
+      "roman": "V",
+      "tag": "7 x 7 / WIDE FLOOR"
+    },
+    {
+      "name": "The Last Circuit",
+      "roman": "VI",
+      "tag": "7 x 7 / LONG RAYS"
+    }
+  ],
+  "daily0106": {
+    "budget": 20,
+    "first_numbered_wall": {
+      "clue": 1,
+      "col": 6,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 1: ADD A LAMP.",
+    "key": "01-06",
+    "lamp_count": 12,
+    "n": 7,
+    "name": "",
+    "opening_conflict": "WALL ROW 1 COL 6: 0 LAMPS, NEEDS 1.",
+    "par": 12
+  },
+  "daily1229": {
+    "budget": 21,
+    "first_numbered_wall": {
+      "clue": 2,
+      "col": 3,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 2: ADD A LAMP.",
+    "key": "02-29",
+    "lamp_count": 13,
+    "n": 7,
+    "name": "",
+    "opening_conflict": "WALL ROW 1 COL 3: 0 LAMPS, NEEDS 2.",
+    "par": 13
+  },
+  "daily1231": {
+    "budget": 19,
+    "first_numbered_wall": {
+      "clue": 2,
+      "col": 2,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 1: ADD A LAMP.",
+    "key": "12-31",
+    "lamp_count": 11,
+    "n": 7,
+    "name": "",
+    "opening_conflict": "WALL ROW 1 COL 2: 0 LAMPS, NEEDS 2.",
+    "par": 11
+  },
+  "form1": {
+    "budget": 14,
+    "first_numbered_wall": {
+      "clue": 2,
+      "col": 2,
+      "row": 2
+    },
+    "hint_message": "ROW 1 COL 1: ADD A LAMP.",
+    "lamp_count": 6,
+    "n": 5,
+    "name": "First The Margin Lamp",
+    "opening_conflict": "WALL ROW 2 COL 2: 0 LAMPS, NEEDS 2.",
+    "par": 6
+  },
+  "form16": {
+    "budget": 14,
+    "first_numbered_wall": {
+      "clue": 2,
+      "col": 1,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 2: ADD A LAMP.",
+    "lamp_count": 6,
+    "n": 5,
+    "name": "First The Reading Dark",
+    "opening_conflict": "WALL ROW 1 COL 1: 0 LAMPS, NEEDS 2.",
+    "par": 6
+  },
+  "form61": {
+    "budget": 19,
+    "first_numbered_wall": {
+      "clue": 1,
+      "col": 1,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 2: ADD A LAMP.",
+    "lamp_count": 11,
+    "n": 7,
+    "name": "First The Night Gallery",
+    "opening_conflict": "WALL ROW 1 COL 1: 0 LAMPS, NEEDS 1.",
+    "par": 11
+  },
+  "form8": {
+    "budget": 15,
+    "first_numbered_wall": {
+      "clue": 1,
+      "col": 1,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 2: ADD A LAMP.",
+    "lamp_count": 7,
+    "n": 5,
+    "name": "Eighth The Margin Lamp",
+    "opening_conflict": "WALL ROW 1 COL 1: 0 LAMPS, NEEDS 1.",
+    "par": 7
+  },
+  "form90": {
+    "budget": 21,
+    "first_numbered_wall": {
+      "clue": 1,
+      "col": 2,
+      "row": 1
+    },
+    "hint_message": "ROW 1 COL 4: ADD A LAMP.",
+    "lamp_count": 13,
+    "n": 7,
+    "name": "Fifteenth The Last Circuit",
+    "opening_conflict": "WALL ROW 1 COL 2: 0 LAMPS, NEEDS 1.",
+    "par": 13
+  },
+  "leap_days": 366,
+  "note_count": 8,
+  "notes": [
+    {
+      "id": "n01",
+      "title": "The Lamp on the Margin",
+      "unlock_floor": 1
+    },
+    {
+      "id": "n02",
+      "title": "Numbers on the Cut Wall",
+      "unlock_floor": 16
+    },
+    {
+      "id": "n03",
+      "title": "Two Lamps Never Touch",
+      "unlock_floor": 31
+    },
+    {
+      "id": "n04",
+      "title": "The Long Ray",
+      "unlock_floor": 46
+    },
+    {
+      "id": "n05",
+      "title": "What a Zero Tells You",
+      "unlock_floor": 61
+    },
+    {
+      "id": "n06",
+      "title": "Settled, Not Guessed",
+      "unlock_floor": 76
+    },
+    {
+      "id": "n07",
+      "title": "The Switchyard at Three",
+      "unlock_floor": 79
+    },
+    {
+      "id": "n08",
+      "title": "Closing the Dark Corner",
+      "unlock_floor": 90
+    }
+  ],
+  "title": "Compile Errors: Dark Corner"
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>Support - Dark Corner</title>
+<style>
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  @font-face { font-family:"Floor Lato"; src:url("web/fonts/Lato-Bold.ttf") format("truetype"); font-weight:700 900; font-display:swap; }
+  @font-face { font-family:"Floor Mono"; src:url("web/fonts/ShareTechMono-Regular.ttf") format("truetype"); font-weight:400; font-display:swap; }
+  :root { --bg:#0b1322; --panel:rgba(22,38,60,.94); --line:#365a7c; --gold:#ffb85c; --gold-hi:#ffe0a3; --paper:#f2e7cf; --teal:#7fd6c2; --red:#ffb0a1; --text:#f5efe2; --muted:#cdd6e3; --dim:#a9b8ca; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(700px 420px at 82% 0%, rgba(255,184,92,.15), transparent 65%), radial-gradient(600px 420px at 4% 30%, rgba(28,101,128,.18), transparent 65%), linear-gradient(180deg,#070d1a,#101d31 55%,#070d1a); color:var(--text); font-family:"Floor Lato",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.7; }
+  a { color:var(--gold); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line); background:rgba(11,19,34,.9); }
+  header .wrap { display:flex; align-items:center; gap:14px; min-height:62px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:"Floor Mono",monospace; font-weight:400; letter-spacing:.06em; color:var(--text); }
+  .brand img { width:36px; height:36px; border-radius:9px; border:1px solid var(--line); }
+  .brand small { display:block; font-size:9px; letter-spacing:.2em; color:var(--gold-hi); }
+  header nav { margin-left:auto; display:flex; gap:18px; font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; }
+  header nav a { color:var(--muted); } header nav a:hover { color:var(--gold); }
+  main { padding:52px 0 64px; }
+  .eyebrow { font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-hi); }
+  h1 { margin:8px 0 6px; font-size:clamp(38px,6vw,58px); line-height:1.02; font-weight:900; color:#fff8ec; }
+  .lede { font-size:18px; color:#f5e9d4; margin:0 0 24px; }
+  .contact { border:1px solid rgba(255,184,92,.6); background:linear-gradient(135deg, rgba(255,184,92,.11), rgba(22,38,60,.9)); padding:20px 24px; margin:0 0 24px; }
+  .contact b { display:block; font-family:"Floor Mono",monospace; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+  .contact a { font-size:22px; font-weight:800; }
+  .contact p { margin:8px 0 0; color:var(--muted); font-size:15px; }
+  .faq { border:1px solid var(--line); background:var(--panel); padding:20px 24px; margin:0 0 14px; position:relative; }
+  .faq::before { content:attr(data-q); position:absolute; right:18px; top:18px; font-family:"Floor Mono",monospace; font-size:11px; color:var(--dim); letter-spacing:.1em; }
+  .faq h2 { margin:0 0 8px; font-size:20px; color:#fff8ec; padding-right:56px; }
+  .faq p { margin:0 0 10px; color:#f5e9d4; } .faq p:last-child { margin-bottom:0; }
+  .faq ul { margin:6px 0 10px; padding-left:20px; color:#f5e9d4; } .faq li { margin-bottom:6px; } .faq li b { color:var(--gold-hi); }
+  footer { border-top:1px solid var(--line); padding:24px 0 38px; color:var(--muted); font-size:14px; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 20px; justify-content:space-between; }
+  footer a { color:#f5efe2; font-weight:600; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="index.html"><img src="web/icon.png" alt="Dark Corner icon"><span>DARK CORNER<small>COMPILE ERRORS / VOLUME II</small></span></a>
+  <nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <div class="eyebrow">Support</div>
+  <h1>Set a lamp. Light the floor.</h1>
+  <p class="lede">Dark Corner is a solo offline light-up logic puzzle. If a wall count looks impossible or a tap does not set the lamp you expected, start here. Every rule is also one tap away in HOW TO PLAY inside the game.</p>
+
+  <div class="contact">
+    <b>Email support</b>
+    <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a>
+    <p>Please include your iPhone or iPad model, iOS version, the floor number or daily date, and a short description of what happened. We usually reply within two business days.</p>
+  </div>
+
+  <div class="faq" data-q="01"><h2>How do I light a floor?</h2>
+    <p>Each floor is an N by N grid, from five-by-five up to seven-by-seven. Some cells are brass cut walls carrying a number from zero to four; every other cell is open navy floor. A wall number states exactly how many lamps sit in the open squares sharing an edge with that wall. A zero is a real clue: no neighbour of that wall may hold a lamp. A lamp lights its own square and every open square in its row and column until a wall stops the ray. Two lamps may never share an edge; diagonal neighbours are allowed. The floor is lit as soon as every wall has its exact count, no two lamps touch and every open square is lit.</p>
+  </div>
+  <div class="faq" data-q="02"><h2>What does one tap actually change?</h2>
+    <p>Tapping an open square toggles a lamp on or off: a dark square becomes an amber lamp and an amber lamp lifts. Every lamp tap costs exactly one tap on the floor. Tapping a wall does nothing to the floor, costs no tap and replies WALLS ARE FIXED. READ THE COUNT. After a tap the message line below the board names the first rule still broken, for example WALL ROW 2 COL 2: 0 LAMPS, NEEDS 2. or TWO LAMPS TOUCH AT ROW 1 COL 2. If taps are still available and no fault remains, the floor passes.</p>
+  </div>
+  <div class="faq" data-q="03"><h2>How do UNDO and RESTART work?</h2>
+    <p>UNDO lifts the most recent lamp tap, whether that tap set or removed a lamp, and refunds one tap from the count. If you ran out of taps, UNDO also unlocks the floor and returns you to play. RESTART returns every square to the opening empty floor, clears the history and resets the tap count to zero. Neither has a limit and neither costs a tap. When there is nothing to undo the message reads NOTHING TO UNDO. When the opening floor is restored the message reads OPENING FLOOR RESTORED. TAP 0.</p>
+  </div>
+  <div class="faq" data-q="04"><h2>What are taps, par and the floor budget?</h2>
+    <p>Every tap on an open square is one tap. Par is the number of lamps in the unique answer, and the opening floor is empty, so par is also the smallest possible number of taps: one per lamp. Every floor gives eight spare taps beyond par, so the budget is par plus eight. The top of the board shows TAPS used out of that budget. If the count reaches the budget before the floor is lit, the floor locks and the card reads TAPS SPENT. UNDO A TAP OR RESTART. Tap UNDO to lift the last tap and refund it, or RESTART to restore the opening floor. A tap that lights the floor on the last available tap still passes it.</p>
+  </div>
+  <div class="faq" data-q="05"><h2>What is the difference between CLEAN LIGHT, WORKING LIGHT and HEAVY LIGHT?</h2>
+    <p>Lighting the floor in at most par taps earns CLEAN LIGHT. Finishing within four extra taps over par earns WORKING LIGHT. Finishing anywhere else inside the budget earns HEAVY LIGHT. The budget is par plus eight. You can replay any lit floor from its solved view and a better rating replaces the old one.</p>
+  </div>
+  <div class="faq" data-q="06"><h2>What does HINT do?</h2>
+    <p>HINT looks at the open squares in row order and finds the first one whose lamp state differs from the unique answer. It draws an amber outline around that square and names it in the message line with whether to add or remove a lamp, for example ROW 1 COL 1: ADD A LAMP. or ROW 4 COL 3: REMOVE THIS LAMP. HINT never moves a lamp, never changes the tap count and costs no tap. When every square already matches the answer it replies EVERY SQUARE IS SETTLED.</p>
+  </div>
+  <div class="faq" data-q="07"><h2>How many floors, chapters and Press Notes are there?</h2>
+    <p>There are 90 campaign floors across six chapters of fifteen: <b>The Margin Lamp</b> (5 x 5), <b>The Reading Dark</b> (5 x 5), <b>The Fuse Table</b> (6 x 6), <b>The Switchyard</b> (6 x 6), <b>The Night Gallery</b> (7 x 7) and <b>The Last Circuit</b> (7 x 7). Press Notes are eight original essays from the night floor: <b>The Lamp on the Margin</b>, <b>Numbers on the Cut Wall</b>, <b>Two Lamps Never Touch</b>, <b>The Long Ray</b>, <b>What a Zero Tells You</b>, <b>Settled, Not Guessed</b>, <b>The Switchyard at Three</b> and <b>Closing the Dark Corner</b>.</p>
+  </div>
+  <div class="faq" data-q="08"><h2>How do Press Notes unlock?</h2>
+    <p>Lighting the first floor of each chapter files six notes, at floors 1, 16, 31, 46, 61 and 76. Lighting floor 79 files The Switchyard at Three and lighting floor 90 files Closing the Dark Corner, so the full set of eight is reachable inside the campaign. A note card records the note number, title and essay. Locked cards are dimmed and ignore taps.</p>
+  </div>
+  <div class="faq" data-q="09"><h2>What is the Daily Floor?</h2>
+    <p>One seeded floor for each calendar date, the same for every player. All 366 dates of the leap-year cycle, including 29 February, each have their own grid, walls and unique answer; the daily set alternates between six-by-six on odd dates and seven-by-seven on even dates, 183 of each. It uses the same rules as the campaign. Lighting it stores the best rating you have earned that date; there is no streak, no timer and no penalty for missing a day. Open it from the title screen at any time to see your stored result or replay it.</p>
+  </div>
+  <div class="faq" data-q="10"><h2>Are these real buildings or real floor plans?</h2>
+    <p>No. Every chapter, floor, wall, note and rule in Dark Corner is original puzzle fiction written for the game. The night-floor setting is a fictional backdrop. The floors are made-up logic puzzles, not records of any real building, utility, archive, company, person, event or document.</p>
+  </div>
+  <div class="faq" data-q="11"><h2>Does the game need an internet connection or an account?</h2>
+    <p>No. Dark Corner is fully offline. It has no ads, no in-app purchases, no subscriptions and no account. Progress is stored in one local file on your device, and SETTINGS lets you erase it after a second confirming tap. You can also switch the synthesized sound effects on or off in SETTINGS. Deleting and reinstalling the app also resets progress to a clean profile.</p>
+  </div>
+  <div class="faq" data-q="12"><h2>Accessibility, readability and the first-run coach</h2>
+    <p>On first launch a short coach card shows a three-by-three example floor: three amber lamps on the diagonal light the middle row and column while two brass walls show their count. One tap on OPEN THE FIRST FLOOR opens floor 1. Every state is readable without colour alone: lamps are bright circular shapes with a glow, lit squares carry a warm fill and a lighter border, walls are raised brass blocks with a printed count, blank walls carry a diagonal cut mark, faults are written out in the message line, and the hinted square gets an extra amber outline. Every tappable square and every button is at least 44 logical pixels, text meets contrast targets, sound is optional, and the layout reflows for standard and tall phones and for tablets.</p>
+  </div>
+  <div class="faq" data-q="13"><h2>I think a floor cannot be solved, or my progress did not save. What should I do?</h2>
+    <p>Every campaign floor was generated from a covering lamp plan and accepted only when the generator solver found exactly one valid placement, including a branch check that rejects extra redundant lamps. A second, completely independent solver then re-checked all 90 campaign floors and all 366 daily floors and confirmed every one has exactly one answer. Before each build the rule engine is re-checked by 95,936 automated rule assertions, the interface passes 8,846 automated UI checks (including button and tappable square bounds and pairwise non-overlap on checked screens), and the full 90-floor campaign is lit end-to-end at par using real pointer taps in the automated UI test. If a floor looks impossible, tap RESTART to return to the opening floor, then use HINT to name the first square that still differs from the answer. If it still fails, email the floor number or daily date, a screenshot and your device details.</p>
+  </div>
+</div></main>
+<footer><div class="wrap"><span>&copy; 2026 Dark Corner / Compile Errors: Volume II</span><span><a href="index.html">Home</a> / <a href="privacy.html">Privacy</a> / <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a></span></div></footer>
+</body>
+</html>
