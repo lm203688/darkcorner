@@ -132,3 +132,54 @@ Rejected alternatives: Hashi bridges (edge hit targets and crossing geometry com
 - PASS M2: 3 pages, 12 web shots, web icon, web facts, metadata draft, export preset and CI workflow pass check_pages.py and the shared quality gate with 0 FAIL and 0 WARN.
 - PASS M3: GitHub/Pages live, remote CI success with artifact, 14/14 store screenshots COMPLETE, review recording COMPLETE and notes 3,949 chars, Xcode 27 archive success, Build 1 VALID and bound, availability 174/175 excluding CHN, submission e2f3bdf5-5350-48f3-ab31-aa6b7742a30e WAITING_FOR_REVIEW since 2026-12-31T02:36:17.052Z.
 - PENDING RELEASE: Apple verdict, launch notice and Windows local backup, then postmortem with real ASC data.
+
+## 10. Retrospective and Book 15 acceptance gates
+
+Status: pre-launch retrospective based only on verified production facts. All market, conversion and retention statements are hypotheses until App Store Connect reports real launch data.
+
+### 10.1 Verified facts
+
+- Rules passed 95,936 assertions with 0 failures; UI smoke passed 8,846 assertions with 0 failures, including pointer solves of all 90 campaign floors at par.
+- Independent verifier confirmed 90/90 campaign floors and 366/366 daily floors unique.
+- Shared quality gate reported fails=0 warns=0 across Q1-Q10; 14 store frames and 42 captures were inspected by eye; page checks passed.
+- GitHub remote CI run 52884709425 succeeded after the icon generator was moved into `app/tools/make_icon.py`; artifact `darkcorner-shots` was present and valid.
+- Review recording run 52884803364 succeeded; the final attached clip is 100.3 s, 720x1280, 20 fps, 1,229,625 bytes, md5 8fb6778f8581bb8840c35844e1143d7a, attachment COMPLETE.
+- Final review notes are 3,949 ASCII characters, demoAccountRequired false, 14/14 screenshots COMPLETE, privacy Data Not Collected published, 174/175 territories on with only CHN off, and version 1.0 plus submission e2f3bdf5-5350-48f3-ab31-aa6b7742a30e are WAITING_FOR_REVIEW since 2026-12-31T02:36:17.052Z.
+
+### 10.2 What worked
+
+- Single-source level data plus independent Python verifier made uniqueness and daily parity auditable before any UI work.
+- Deterministic 360x640, 360x780 and 480x640 captures let store frames, web shots and contact sheets share one truth; first iPhone frame showed real floor 8 gameplay with live HUD.
+- The review-lab driver exercised wall refusal, lamp toggle, undo refund, restart, hint, par solves on floors 1/2/8, floor index, notes, manual, daily and settings in one take and logged every assertion.
+- Pre-submit assertions re-read server state instead of trusting write responses; this caught no false positives and produced an exact record of what Apple received.
+- The local ASCII checker covered docs as well as pages; it caught a non-ASCII Windows path added during documentation sync before it was pushed.
+
+### 10.3 Friction and fixes to carry forward
+
+- CI failed on commit 1 because the workflow invoked `tools/make_icon.py` while the icon generator lived outside `app/`. Fix: ship every generator invoked by CI inside `app/tools/` and run the CI script list locally before the first push.
+- The submission script failed once decoding a base64 territory ID without padding. Fix: shared helper must add URL-safe padding before `urlsafe_b64decode`; test scripts against a fresh live ID response before the write phase.
+- ffmpeg 9 rejected `-vsync`; use the `fps` filter, verify blackdetect bounds and hash the encoded output.
+- `xcode-27` runner queued about five minutes and earlier books saw 15-25 minute queues. Fix: allow at least 20 minutes, do not edit YAML or dispatch duplicates while a run is queued.
+- Review notes sit near the 4,000-character cap (3,949). Fix: generate the notes with a programmed character budget, append the recording paragraph before attachment write, and assert no pending placeholder and <=4000 characters.
+- Build-bound `whatsNew` cannot be edited on first version 1.0; omit it from the metadata payload and verify by readback.
+- ASC web-only steps remain: create App record, publish privacy questionnaire, set availability, invite the account holder to the internal group. API cannot replace them.
+
+### 10.4 Hypotheses to calibrate only with real launch data
+
+- $2.99 premium Akari positioning will attract enough puzzle players without a free trial; verify via App Store Connect product page views, downloads and proceeds.
+- The floor-based 6-chapter campaign and press-note unlocks will drive retention; verify via sessions, daily play and crashes once Apple exposes real metrics.
+- The calm navy/amber visual system and first-frame live gameplay will convert page views; verify via product page conversion, not assumption.
+- None of the above is claimed as proven before launch.
+
+### 10.5 Book 15 M0-M3 acceptance gates
+
+1. M0: pick a puzzle family not used in Books 01-14, document rejected alternatives and a fresh fictional setting; write the GDD and this retrospective readback before coding.
+2. M1: at least 30,000 rule assertions and 0 failures; independent verifier checks every campaign puzzle and all 366 daily dates; any in-house solver uniqueness metric must be cross-checked against brute force.
+3. M1 UI: every button is at least 44 logical pixels inside viewport and pairwise non-overlapping; full pointer playthrough solves every campaign floor at par with 0 failures.
+4. M2 visuals: 14 unique deterministic captures at each of three tiers, all visually inspected; 14 store frames at exact App Store dimensions (8 iPhone 6.9-inch, 6 iPad 13-inch), hash-unique, first frame live gameplay.
+5. M2 web/docs: index, privacy and support pages plus 12 gallery shots; web facts generated from source data; shared quality gate fails=0 warns=0; check_pages PASS including ASCII guard on pages, docs and scripts.
+6. M3 repository: repository contains every tool CI invokes from commit 1; remote CI success and artifact verified; root/privacy/support all HTTP 200.
+7. M3 recording: scripted review-lab run succeeds; blackdetect trim, 720x1280 or accepted App Review dimensions, md5 recorded, 20-frame contact sheet inspected; attachment COMPLETE; final review notes 3,500-3,999 ASCII characters, no pending text.
+8. M3 archive: workflow pins xcode-27 with an Xcode>=27/iOS 27 SDK guard, Godot 4.8, archive-export-verify-upload steps; Build VALID with minOs 16.0 and usesNonExemptEncryption false; allow queue wait without changing YAML.
+9. M3 ASC: readback verifies 14/14 screenshots COMPLETE, price schedule, published Data Not Collected, 174/175 territories with only CHN off, rights and copyright, review notes and demoAccountRequired false; bind build, create submission, PATCH submitted and read back both version and submission WAITING_FOR_REVIEW; then freeze.
+10. Release aftermath: on READY_FOR_SALE share link and perform Windows local backup of source, 42 captures, 14 store frames, metadata, pages and release files as zip plus extracted tree, excluding .git, .godot, build caches and all secrets; update backup manifest and checksum JSON; calibrate this retrospective only with real ASC data.
