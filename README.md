@@ -1,6 +1,6 @@
 # Compile Errors: Dark Corner
 
-Book 14 of Compile Errors: Volume II. A calm light-up floor puzzle (Akari) for iPhone and iPad, built with Godot 4.8. Current stage: M2 release materials complete locally; M1 playable prototype verified.
+Book 14 of Compile Errors: Volume II. A calm light-up floor puzzle (Akari) for iPhone and iPad, built with Godot 4.8. Current stage: M3 complete, version 1.0 submitted for App Review and waiting (submitted 2026-12-31).
 
 ## What it is
 
@@ -61,14 +61,15 @@ $env:XZ_SHOT_DIR='shots'; $env:XZ_SHOT_TAG='std'
 godot --path . --resolution 360x640 --script scripts/capture_shots.gd
 ```
 
-## Shipping identity (planned, not yet submitted)
+## Shipping identity
 
 - App Store name: Compile Errors: Dark Corner
+- App Apple ID: 6854453709
 - Bundle ID: com.lixing.compileerrorsdarkcorner
 - SKU: darkcorner-ios-001
-- Planned price: USD 2.99
-- Primary category: Games / Puzzle
+- Price: USD 2.99
+- Primary category: Games / Puzzle (secondary Games / Board)
 - Save file: user://dark_corner_save.json
-- Supply: all territories except China mainland
-- App Store link: not yet assigned
-- Release state: M2 local release materials verified; M3 repository, archive, App Store Connect and submission are next.
+- Supply: 174 territories, excluding China mainland
+- App Store link: https://apps.apple.com/app/id6854453709 (share only after approval)
+- Release state: WAITING_FOR_REVIEW since 2026-12-31T02:36:17.052Z; not yet approved or launched.

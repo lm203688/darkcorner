@@ -5,8 +5,8 @@
 - Book 14 of Compile Errors: Volume II
 - App name (27 chars): Compile Errors: Dark Corner
 - Subtitle: Light-Up Logic Puzzle
-- App Apple ID: not yet created
-- Public App Store link: not yet assigned (planned https://apps.apple.com/app/id<APP_ID> only after approval)
+- App Apple ID: 6854453709
+- Public App Store link: https://apps.apple.com/app/id6854453709 (share only after approval)
 - Bundle ID: com.lixing.compileerrorsdarkcorner
 - SKU: darkcorner-ios-001
 - Version: 1.0
@@ -42,7 +42,7 @@ Warm amber lamps, brass cut walls, deep navy floor plans and synthesized night-f
 
 puzzle,logic,akari,light,up,lamp,grid,brain,offline,daily,calm,premium
 
-## URLs (planned once Pages is published)
+## URLs (published on GitHub Pages, all HTTP 200)
 
 - Support URL: https://lm203688.github.io/darkcorner/support.html
 - Privacy Policy URL: https://lm203688.github.io/darkcorner/privacy.html
@@ -74,16 +74,21 @@ RESET: SETTINGS has ERASE PROGRESS. First tap arms confirmation, second clears t
 
 ACCESSIBILITY: All controls and tappable squares are at least 44 logical pixels. Text contrast meets targets. State uses text, shape and position as well as colour: lamps are bright circles with a glow; lit squares are warm brown with a lighter border; walls are raised brass blocks with a printed count; blank walls carry a diagonal cut mark; faults are written in the message line; the hinted square has an amber outline. Layout reflows for standard and tall phones and tablets.
 
-Review recording (to be recorded after M3 archive): attach "darkcorner-1.0-review-recording.mp4", 9:16, 720x1280, silent capture of the real desktop app. Coverage must include the first-run coach card, OPEN THE FIRST FLOOR, setting and lifting a lamp, wall refusal, TAPS SPENT, UNDO and RESTART, HINT, a clean solve at par, FLOOR INDEX, PRESS NOTES, HOW TO PLAY, DAILY FLOOR and SETTINGS.
+Review recording (attached and COMPLETE in App Store Connect): "darkcorner-1.0-review-recording.mp4", 9:16, 720x1280, 100.3 s, silent capture of the real desktop app. Coverage includes the first-run coach card, OPEN THE FIRST FLOOR, setting and lifting a lamp, wall refusal, TAPS SPENT, UNDO and RESTART, HINT, clean solves at par on floors 1, 2 and 8, FLOOR INDEX, PRESS NOTES and note detail, HOW TO PLAY, DAILY FLOOR for 31 Dec 2026 and SETTINGS. The final ASC review notes are 3,949 ASCII characters with section 9 completed and no pending placeholder.
 
-## Screenshots (local M2 assets ready; not yet uploaded)
+## Screenshots (uploaded to App Store Connect)
 
 - iPhone 6.9": store/iphone-01.png through store/iphone-08.png (1320x2868). Frame 1 is floor 8 midway with the live tap count and wall numbers.
 - iPad 13": store/ipad-01.png through store/ipad-06.png (2064x2752). Frame 1 is floor 16 midway on a five-by-five floor.
+- Delivery: 14/14 screenshots are COMPLETE in App Store Connect (`APP_IPHONE_67` and `APP_IPAD_PRO_3GEN_129` sets).
 
-## Build and submission (pending)
+## Build and submission record
 
 - Local project: Godot 4.8, iOS 16.0 minimum, portrait only.
-- Export preset: export_presets.cfg (planned bundle com.lixing.compileerrorsdarkcorner, team 98KA35Y747).
-- App Store Connect record, bundle ID registration, privacy questionnaire, availability, archive upload, review recording and submission are not yet done.
-- No approval or launch is claimed in this M2 draft.
+- Export preset: export_presets.cfg with bundle com.lixing.compileerrorsdarkcorner and team 98KA35Y747.
+- Repository and Pages: https://github.com/lm203688/darkcorner and https://lm203688.github.io/darkcorner/; remote CI `darkcorner-ci` run 52884709425 succeeded with artifact `darkcorner-shots`.
+- Archive: followdeck-ios workflow `darkcorner-ios-archive.yml`, run 52885961574 succeeded on xcode-27 (Xcode 27 / iOS 27 SDK, Godot 4.8), signed archive exported and uploaded.
+- Build 1: Apple build ID 5b272b7e-3161-4ef2-8a77-fd68135b8571, state VALID, minOsVersion 16.0, usesNonExemptEncryption false; bound to version 1.0.
+- App Store Connect: version ID d172b6a0-a239-4757-8076-2c3914848509; price $2.99; GAMES / GAMES_PUZZLE / GAMES_BOARD; FOUR_PLUS; privacy Data Not Collected published; supply 175 territories total, 174 on, only CHN off.
+- Submission: ID e2f3bdf5-5350-48f3-ab31-aa6b7742a30e, state WAITING_FOR_REVIEW, submittedDate 2026-12-31T02:36:17.052Z.
+- No approval or launch is claimed yet.

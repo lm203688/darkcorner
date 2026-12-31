@@ -87,11 +87,14 @@ Rejected alternatives: Hashi bridges (edge hit targets and crossing geometry com
 - Export and CI: export_presets.cfg points at com.lixing.compileerrorsdarkcorner with iOS 16.0 minimum and project-only export; .github/workflows/ci.yml covers headless rules, UI smoke, three capture tiers, asset composition and Pages validation.
 - Validation: tools/check_pages.py reports `PAGES PASS` for 3 pages, 12 gallery shots, ASCII guard, icon, 14 store frames, 42 captures, export preset and docs.
 
-### 5.6 Not yet produced at M2
+### 5.6 M3 release execution completed
 
-- GitHub repository and Pages deployment, remote CI run and artifact inspection.
-- Xcode 27 archive, App Store Connect app record, bundle registration, privacy questionnaire, availability, metadata writes, review recording and submission.
-- No claim of submission, approval or launch is made in this M2 record.
+- GitHub repository lm203688/darkcorner published with all 55 tracked app, web, docs and workflow files; Pages root, privacy and support pages verified HTTP 200.
+- Remote CI run 52884709425 succeeded: rules, UI smoke, 42 captures, store frames, web shots, web facts and Pages validation all green; artifact `darkcorner-shots` present.
+- Review recording: review-lab x11-demo run 52884803364 succeeded, driver log verified every demo step, final trimmed recording is 100.3 s, 720x1280, 20 fps, 1,229,625 bytes, md5 8fb6778f8581bb8840c35844e1143d7a; contact sheet inspected by eye; attachment state COMPLETE.
+- Archive: followdeck-ios `darkcorner-ios-archive.yml` run 52885961574 succeeded on xcode-27; build 1 VALID, minOsVersion 16.0, usesNonExemptEncryption false; bound to version 1.0.
+- App Store Connect: App ID 6854453709; metadata, categories, FOUR_PLUS rating, $2.99 price, published Data Not Collected privacy, 174-territory availability excluding CHN and 14/14 COMPLETE screenshots verified.
+- Submission e2f3bdf5-5350-48f3-ab31-aa6b7742a30e submitted 2026-12-31T02:36:17.052Z; version and submission state WAITING_FOR_REVIEW. Not yet approved or launched.
 
 ## 6. UI, readability and audio
 
@@ -108,14 +111,15 @@ Rejected alternatives: Hashi bridges (edge hit targets and crossing geometry com
 - Every button at least 44 logical pixels and non-overlapping: smoke_ui.gd checks buttons and all cell hit zones on game screens.
 - 42 screenshots inspected by eye: all three tiers read, no clipping or overlap.
 - Machine-generated web facts and store frames are mandatory before release and are now produced and checked in M2.
-- Review notes draft is 3,500-4,000 ASCII characters (still below the 4,000 limit); seven Guideline 2.1 answers, a COMPLETE review recording and a frozen in-review binary/metadata remain release gates.
+- Final ASC review notes are 3,949 ASCII characters with seven Guideline 2.1 answers and section 9 recording coverage; a COMPLETE attachment was verified before submission. The in-review binary and metadata stay frozen while WAITING_FOR_REVIEW.
 - Postmortem only with verified facts; launch metrics are hypotheses until App Store Connect reports them.
 
-## 8. Next milestones before release
+## 8. Milestones and remaining release gate
 
-1. M2 complete: difficulty calibration checked from chapter data, store frames (8 iPhone 6.9-inch and 6 iPad 13-inch), web gallery, web facts fixture and pages, export preset and metadata draft.
-2. M3 pending: GitHub repository and Pages, remote CI, review recording, Xcode 27 archive and App Store Connect setup.
-3. Release pending: gate checks, submit 1.0 only when all readiness checks pass, then local Windows backup and retrospective with real App Store data after launch.
+1. M1 complete: playable Godot prototype, rules, level data, UI smoke, 42 captures and visual review.
+2. M2 complete: store frames (8 iPhone 6.9-inch and 6 iPad 13-inch), web gallery, web facts fixture and pages, export preset, metadata draft and CI.
+3. M3 complete: GitHub repository and Pages, remote CI, review recording COMPLETE, Xcode 27 archive and Build 1 VALID, App Store Connect setup, readiness assertions and 1.0 submitted WAITING_FOR_REVIEW.
+4. Release pending: read-only monitoring until Apple returns a verdict. On READY_FOR_SALE share the App Store link, perform the Windows local backup, write the postmortem and calibrate it with real App Store data. On rejection read the reason read-only and prepare a corrected version.
 
 ## 9. Release record
 
@@ -126,4 +130,5 @@ Rejected alternatives: Hashi bridges (edge hit targets and crossing geometry com
 - PASS M1: 42 captures rendered and visually inspected.
 - PASS M2: 14 store frames at exact App Store dimensions, visually inspected and hash-unique.
 - PASS M2: 3 pages, 12 web shots, web icon, web facts, metadata draft, export preset and CI workflow pass check_pages.py and the shared quality gate with 0 FAIL and 0 WARN.
-- PENDING M3: GitHub/Pages, remote CI, archive, App Store Connect setup and submission.
+- PASS M3: GitHub/Pages live, remote CI success with artifact, 14/14 store screenshots COMPLETE, review recording COMPLETE and notes 3,949 chars, Xcode 27 archive success, Build 1 VALID and bound, availability 174/175 excluding CHN, submission e2f3bdf5-5350-48f3-ab31-aa6b7742a30e WAITING_FOR_REVIEW since 2026-12-31T02:36:17.052Z.
+- PENDING RELEASE: Apple verdict, launch notice and Windows local backup, then postmortem with real ASC data.
